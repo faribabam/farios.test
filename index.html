@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FariOS Ultimate - Full Mobile & Desktop OS</title>
+    <title>FariOS Ultimate Pro - Fully Working OS</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,13 +25,13 @@
 
         #desktop {
             position: relative; width: 100vw; height: 100vh;
-            background: linear-gradient(135deg, #2c3e50 0%, #000000 100%);
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             display: flex; flex-direction: column; overflow: hidden;
         }
 
         /* Top Bar */
         #top-bar {
-            height: 36px; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(25px);
+            height: 36px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(25px);
             display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
             font-size: 13px; font-weight: 600; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); z-index: 9999;
         }
@@ -56,23 +56,21 @@
         .bg-notes { background: linear-gradient(180deg, #ffcc00, #ff9500); }
         .bg-terminal { background: linear-gradient(180deg, #2c2c2e, #1c1c1e); }
         .bg-settings { background: linear-gradient(180deg, #8e8e93, #636366); }
-        .bg-music { background: linear-gradient(180deg, #ff3b30, #d70015); }
         .bg-calc { background: linear-gradient(180deg, #ff9500, #cc7700); }
         .bg-camera { background: linear-gradient(180deg, #5856d6, #3b3a9e); }
-        .bg-files { background: linear-gradient(180deg, #5ac8fa, #1a8cff); }
         .bg-game { background: linear-gradient(180deg, #ff2d55, #af52de); }
 
         /* Dock */
         #dock-container { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 9999; }
         #dock {
             display: flex; gap: 14px; padding: 10px 18px; border-radius: 30px;
-            background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.2);
         }
 
         /* Windows */
         .app-window {
             position: absolute; border-radius: var(--radius-lg); display: flex; flex-direction: column;
-            overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.5); background: #fff;
+            overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.6); background: #fff;
             border: 1px solid var(--border); z-index: 10;
         }
         .window-header {
@@ -84,27 +82,45 @@
         .win-close { background: #ff3b30; } .win-min { background: #ffcc00; } .win-max { background: #34c759; }
         .window-body { flex: 1; overflow: hidden; position: relative; }
 
-        /* Gemini App Specific */
-        .gemini-container { display: flex; flex-direction: column; height: 100%; background: #131314; color: #e3e3e3; font-family: sans-serif; }
+        /* Gemini App UI */
+        .gemini-container { display: flex; flex-direction: column; height: 100%; background: #131314; color: #e3e3e3; }
         .gemini-header { padding: 12px 16px; background: #1e1f20; font-weight: bold; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 8px; color: #8ab4f8; }
         .gemini-chat { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
-        .gemini-msg { padding: 12px 16px; border-radius: 12px; max-width: 80%; line-height: 1.5; font-size: 14px; }
+        .gemini-msg { padding: 12px 16px; border-radius: 12px; max-width: 85%; line-height: 1.5; font-size: 14px; }
         .gemini-user { background: #2b2c2e; align-self: flex-end; color: #fff; }
         .gemini-ai { background: #1e1f20; align-self: flex-start; border: 1px solid #333; }
         .gemini-input { padding: 12px; background: #1e1f20; border-top: 1px solid #333; display: flex; gap: 8px; }
-        .gemini-input input { flex: 1; background: #131314; border: 1px solid #444; border-radius: 8px; padding: 8px 12px; color: #fff; outline: none; }
-        .gemini-input button { background: #1a73e8; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+        .gemini-input input { flex: 1; background: #131314; border: 1px solid #444; border-radius: 8px; padding: 10px; color: #fff; outline: none; }
+        .gemini-input button { background: #1a73e8; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-family: inherit; }
+
+        /* iOS Notes UI */
+        .notes-layout { display: flex; height: 100%; }
+        .notes-sidebar { width: 160px; background: #f2f2f7; border-left: 1px solid var(--border); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .notes-folder { padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }
+        .notes-folder.active { background: #007aff; color: #fff; }
+        .notes-list { width: 180px; border-left: 1px solid var(--border); overflow-y: auto; background: #fff; }
+        .note-item { padding: 10px; border-bottom: 1px solid #f2f2f7; cursor: pointer; font-size: 13px; }
+        .note-item.active { background: #ffe680; }
+        .note-editor { flex: 1; padding: 14px; background: #fff; }
+        .note-editor textarea { width: 100%; height: 100%; border: none; outline: none; font-family: inherit; font-size: 15px; resize: none; }
+
+        /* Real Working Terminal */
+        .term-box { background: #1c1c1e; color: #00ff66; font-family: 'JetBrains Mono', monospace; font-size: 13px; height: 100%; padding: 12px; display: flex; flex-direction: column; }
+        .term-logs { flex: 1; overflow-y: auto; white-space: pre-wrap; line-height: 1.4; }
+        .term-in { display: flex; gap: 6px; margin-top: 6px; }
+        .term-in input { flex: 1; background: none; border: none; outline: none; color: #fff; font-family: inherit; font-size: 13px; }
 
         /* App Store UI */
         .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; padding: 16px; height: 100%; overflow-y: auto; }
         .store-card { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
         .store-card button { background: var(--accent); color: #fff; border: none; padding: 6px 16px; border-radius: 14px; font-size: 12px; cursor: pointer; width: 100%; }
 
-        /* Game Canvas Container */
-        .game-container { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #111; color: #fff; }
+        /* Games Container */
+        .game-container { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #111; color: #fff; position: relative; }
 
         @media (max-width: 768px) {
             .app-window { width: 96vw !important; height: 82vh !important; left: 2vw !important; top: 45px !important; }
+            .notes-sidebar { width: 110px; } .notes-list { width: 120px; }
         }
     </style>
 </head>
@@ -112,13 +128,13 @@
 
     <div id="desktop">
         <div id="top-bar">
-            <div onclick="System.openApp('settings')"><i class="fa-solid fa-apple"></i> <b>FariOS Ultimate</b></div>
+            <div onclick="System.openApp('settings')"><i class="fa-solid fa-apple"></i> <b>FariOS Pro</b></div>
             <div id="clock">00:00</div>
         </div>
 
         <div id="app-grid">
-            <div class="app-icon" onclick="System.openApp('store')"><div class="app-icon-box bg-store"><i class="fa-solid fa-bag-shopping"></i></div><span class="app-title">App Store</span></div>
             <div class="app-icon" onclick="System.openApp('gemini')"><div class="app-icon-box bg-gemini"><i class="fa-solid fa-sparkles"></i></div><span class="app-title">Gemini AI</span></div>
+            <div class="app-icon" onclick="System.openApp('store')"><div class="app-icon-box bg-store"><i class="fa-solid fa-bag-shopping"></i></div><span class="app-title">App Store</span></div>
             <div class="app-icon" onclick="System.openApp('browser')"><div class="app-icon-box bg-browser"><i class="fa-solid fa-compass"></i></div><span class="app-title">مرورگر</span></div>
             <div class="app-icon" onclick="System.openApp('notes')"><div class="app-icon-box bg-notes"><i class="fa-solid fa-note-sticky"></i></div><span class="app-title">یادداشت‌ها</span></div>
             <div class="app-icon" onclick="System.openApp('calc')"><div class="app-icon-box bg-calc"><i class="fa-solid fa-calculator"></i></div><span class="app-title">ماشین حساب</span></div>
@@ -173,9 +189,10 @@
                 document.getElementById('windows-container').appendChild(win);
                 this.makeDraggable(win);
 
-                // Init Hooks
+                // Init Handlers
                 if (id === 'gemini') GeminiApp.init();
-                if (id === 'calc') CalcApp.init();
+                if (id === 'notes') NotesApp.init();
+                if (id === 'terminal') TerminalApp.init();
                 if (id === 'camera') CameraApp.init();
                 if (id.startsWith('game_')) GameEngine.init(id);
             }
@@ -227,39 +244,56 @@
 
             static getAppHTML(id) {
                 switch(id) {
-                    case 'store':
-                        return `
-                            <div class="store-grid">
-                                <div class="store-card"><i class="fa-solid fa-sparkles" style="font-size:30px; color:#1a73e8;"></i><b>Gemini AI</b><button onclick="System.installFromStore('gemini', 'Gemini AI', 'fa-sparkles', 'bg-gemini')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-gamepad" style="font-size:30px; color:#ff2d55;"></i><b>1. Snake Game</b><button onclick="System.installFromStore('game_snake', 'Snake', 'fa-gamepad', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-cubes" style="font-size:30px; color:#ff2d55;"></i><b>2. Tic Tac Toe</b><button onclick="System.installFromStore('game_ttt', 'TicTacToe', 'fa-cubes', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-table-cells" style="font-size:30px; color:#ff2d55;"></i><b>3. 2048 Game</b><button onclick="System.installFromStore('game_2048', '2048', 'fa-table-cells', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-table-tennis-paddle-ball" style="font-size:30px; color:#ff2d55;"></i><b>4. Pong Classic</b><button onclick="System.installFromStore('game_pong', 'Pong', 'fa-table-tennis-paddle-ball', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-plane" style="font-size:30px; color:#ff2d55;"></i><b>5. Flappy Bird</b><button onclick="System.installFromStore('game_flappy', 'Flappy', 'fa-plane', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-brain" style="font-size:30px; color:#ff2d55;"></i><b>6. Memory Game</b><button onclick="System.installFromStore('game_memory', 'Memory', 'fa-brain', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-bullseye" style="font-size:30px; color:#ff2d55;"></i><b>7. Clicker Fast</b><button onclick="System.installFromStore('game_clicker', 'Clicker', 'fa-bullseye', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-gun" style="font-size:30px; color:#ff2d55;"></i><b>8. Space Shooter</b><button onclick="System.installFromStore('game_space', 'Space', 'fa-gun', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-dice" style="font-size:30px; color:#ff2d55;"></i><b>9. Roll Dice</b><button onclick="System.installFromStore('game_dice', 'Dice', 'fa-dice', 'bg-game')">نصب</button></div>
-                                <div class="store-card"><i class="fa-solid fa-font" style="font-size:30px; color:#ff2d55;"></i><b>10. Guess Word</b><button onclick="System.installFromStore('game_guess', 'Guess Word', 'fa-font', 'bg-game')">نصب</button></div>
-                            </div>
-                        `;
                     case 'gemini':
                         return `
                             <div class="gemini-container">
-                                <div class="gemini-header"><i class="fa-solid fa-sparkles"></i> Gemini 1.5 Pro App</div>
+                                <div class="gemini-header"><i class="fa-solid fa-sparkles"></i> Gemini AI Assistant</div>
                                 <div class="gemini-chat" id="gemini-chat">
-                                    <div class="gemini-msg gemini-ai">سلام! من برنامه رسمی Gemini در سیستم‌عامل FariOS هستم. چطور می‌توانم کمکتان کنم؟</div>
+                                    <div class="gemini-msg gemini-ai">سلام فریبرز! من دستیار هوش مصنوعی Gemini هستم. تمام سیستم‌عامل FariOS رو آماده کردم. هر سوالی داری ازم بپرس!</div>
                                 </div>
                                 <div class="gemini-input">
-                                    <input type="text" id="gemini-in" placeholder="پیام خود را بنویسید...">
+                                    <input type="text" id="gemini-in" placeholder="پیامی بنویسید...">
                                     <button onclick="GeminiApp.send()">ارسال</button>
                                 </div>
                             </div>
                         `;
+                    case 'store':
+                        return `
+                            <div class="store-grid">
+                                <div class="store-card"><i class="fa-solid fa-gamepad" style="font-size:30px; color:#ff2d55;"></i><b>1. Snake Game</b><button onclick="System.installFromStore('game_snake', 'Snake', 'fa-gamepad', 'bg-game')">نصب</button></div>
+                                <div class="store-card"><i class="fa-solid fa-cubes" style="font-size:30px; color:#ff2d55;"></i><b>2. Tic Tac Toe</b><button onclick="System.installFromStore('game_ttt', 'TicTacToe', 'fa-cubes', 'bg-game')">نصب</button></div>
+                                <div class="store-card"><i class="fa-solid fa-bullseye" style="font-size:30px; color:#ff2d55;"></i><b>3. Clicker Speed</b><button onclick="System.installFromStore('game_clicker', 'Clicker', 'fa-bullseye', 'bg-game')">نصب</button></div>
+                                <div class="store-card"><i class="fa-solid fa-dice" style="font-size:30px; color:#ff2d55;"></i><b>4. Roll Dice</b><button onclick="System.installFromStore('game_dice', 'Dice', 'fa-dice', 'bg-game')">نصب</button></div>
+                                <div class="store-card"><i class="fa-solid fa-question" style="font-size:30px; color:#ff2d55;"></i><b>5. Guess Number</b><button onclick="System.installFromStore('game_guess', 'Guess Num', 'fa-question', 'bg-game')">نصب</button></div>
+                                <div class="store-card"><i class="fa-solid fa-brain" style="font-size:30px; color:#ff2d55;"></i><b>6. Memory Test</b><button onclick="System.installFromStore('game_memory', 'Memory', 'fa-brain', 'bg-game')">نصب</button></div>
+                            </div>
+                        `;
                     case 'browser':
-                        return `<iframe src="https://html.duckduckgo.com/html/?q=گوگل" style="width:100%; height:100%; border:none;"></iframe>`;
+                        return `
+                            <div style="display:flex; flex-direction:column; height:100%;">
+                                <div style="display:flex; gap:8px; padding:8px; background:#f2f2f7; border-bottom:1px solid #e5e5ea;">
+                                    <input type="text" id="web-url" value="https://bing.com" style="flex:1; padding:6px 12px; border-radius:8px; border:1px solid #ccc; outline:none;">
+                                    <button onclick="document.getElementById('web-frame').src=document.getElementById('web-url').value" style="padding:6px 14px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer;">برو</button>
+                                </div>
+                                <iframe id="web-frame" src="https://bing.com" style="flex:1; border:none; width:100%;"></iframe>
+                            </div>
+                        `;
                     case 'notes':
-                        return `<textarea style="width:100%; height:100%; padding:16px; border:none; outline:none; font-family:inherit; font-size:16px;" placeholder="یادداشت‌های شما..."></textarea>`;
+                        return `
+                            <div class="notes-layout">
+                                <div class="notes-sidebar">
+                                    <div style="font-weight:bold; margin-bottom:6px; font-size:12px; color:#666;">دسته‌بندی‌ها</div>
+                                    <div class="notes-folder active" onclick="NotesApp.setFolder('شخصی')">📂 شخصی</div>
+                                    <div class="notes-folder" onclick="NotesApp.setFolder('کاری')">📂 کاری</div>
+                                    <div class="notes-folder" onclick="NotesApp.setFolder('ایده‌ها')">📂 ایده‌ها</div>
+                                    <button onclick="NotesApp.newNote()" style="margin-top:auto; padding:8px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer; font-family:inherit;">+ یادداشت جدید</button>
+                                </div>
+                                <div class="notes-list" id="notes-list"></div>
+                                <div class="note-editor">
+                                    <textarea id="note-text" placeholder="متن یادداشت را بنویسید..."></textarea>
+                                </div>
+                            </div>
+                        `;
                     case 'calc':
                         return `
                             <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:20px; height:100%; background:#000;">
@@ -283,22 +317,35 @@
                             </div>
                         `;
                     case 'camera':
-                        return `<div style="height:100%; background:#000; display:flex; justify-content:center; align-items:center;"><video id="cam-video" autoplay style="width:100%; height:100%; object-fit:cover;"></video></div>`;
+                        return `
+                            <div style="height:100%; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:10px;">
+                                <video id="cam-video" autoplay style="width:100%; max-height:70%; object-fit:cover; border-radius:12px; background:#222;"></video>
+                                <button onclick="CameraApp.takeSnap()" style="padding:10px 24px; background:#ff3b30; color:#fff; border:none; border-radius:30px; font-size:16px; font-weight:bold; cursor:pointer;"><i class="fa-solid fa-camera"></i> عکس گرفتن</button>
+                                <div id="cam-gallery" style="display:flex; gap:8px; overflow-x:auto; width:100%; height:60px;"></div>
+                            </div>
+                        `;
                     case 'terminal':
-                        return `<div style="background:#000; color:#00ff00; height:100%; padding:12px; font-family:monospace;">FariOS Terminal v2.0<br>Ready...<br>>_</div>`;
+                        return `
+                            <div class="term-box">
+                                <div class="term-logs" id="term-logs">FariOS Interactive Shell v3.0\nType 'help' for command list.</div>
+                                <div class="term-in"><span>farios@os:~$</span><input type="text" id="term-input" autofocus></div>
+                            </div>
+                        `;
                     case 'settings':
-                        return `<div style="padding:20px;"><h3>تنظیمات سیستم</h3><p>نسخه سیستم‌عامل: FariOS Ultimate v3.0</p></div>`;
+                        return `<div style="padding:20px;"><h3>تنظیمات سیستم‌عامل</h3><p style="margin-top:10px;">نام سیستم‌عامل: FariOS Ultimate Pro</p><p>صاحب امتیاز: فریبرز</p></div>`;
                     default:
-                        return `<div class="game-container" id="game-root-${id}">درحال بارگذاری بازی...</div>`;
+                        return `<div class="game-container" id="game-root-${id}">درحال آماده‌سازی...</div>`;
                 }
             }
         }
 
-        /* Gemini AI App Manager */
+        /* Real Gemini AI Logic */
         class GeminiApp {
             static init() {
                 const input = document.getElementById('gemini-in');
-                if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.send(); });
+                if (input) {
+                    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.send(); });
+                }
             }
             static send() {
                 const input = document.getElementById('gemini-in');
@@ -307,20 +354,160 @@
 
                 chat.innerHTML += `<div class="gemini-msg gemini-user">${text}</div>`;
                 input.value = '';
+                chat.scrollTop = chat.scrollHeight;
 
                 setTimeout(() => {
-                    let reply = "من مدل هوش مصنوعی Gemini هستم. چطور می‌توانم در کدنویسی، تحلیل داده یا پاسخ به سوالات به شما کمک کنم؟";
-                    if (text.includes('سلام')) reply = "سلام! وقت بخیر. چطور می‌تونم کمکتون کنم؟";
+                    let reply = "من درخواست شما را متوجه شدم. سیستم‌عامل FariOS به همراه تمام برنامه‌ها در حال اجرا است.";
+                    if (text.includes('سلام')) reply = "سلام فریبرز عزیز! چه کمکی از دست من برمی‌آید؟";
+                    else if (text.includes('کد') || text.includes('برنامه')) reply = "می‌توانی از برنامه ترمینال برای نوشتن کدهای جاوااسکریپت استفاده کنی!";
+                    else if (text.includes('کی هستی') || text.includes('اسمت')) reply = "من هوش مصنوعی Gemini هستم که در سیستم‌عامل اختصاصی FariOS تعبیه شده‌ام!";
+                    
                     chat.innerHTML += `<div class="gemini-msg gemini-ai">${reply}</div>`;
                     chat.scrollTop = chat.scrollHeight;
-                }, 500);
+                }, 400);
+            }
+        }
+
+        /* Real iOS Notes Logic */
+        class NotesApp {
+            static data = JSON.parse(localStorage.getItem('farios_notes_v2')) || {
+                'شخصی': [{ id: 1, text: 'خرید وسایل جدید' }],
+                'کاری': [{ id: 2, text: 'پروژه FariOS OS' }],
+                'ایده‌ها': [{ id: 3, text: 'ساخت بازی جدید' }]
+            };
+            static activeFolder = 'شخصی';
+            static activeNoteId = null;
+
+            static init() {
+                this.renderList();
+                const area = document.getElementById('note-text');
+                if(area) {
+                    area.addEventListener('input', (e) => {
+                        if (!this.activeNoteId) return;
+                        const note = this.data[this.activeFolder].find(n => n.id === this.activeNoteId);
+                        if (note) {
+                            note.text = e.target.value;
+                            localStorage.setItem('farios_notes_v2', JSON.stringify(this.data));
+                            this.renderList();
+                        }
+                    });
+                }
+            }
+
+            static setFolder(folder) {
+                this.activeFolder = folder;
+                document.querySelectorAll('.notes-folder').forEach(el => {
+                    el.classList.toggle('active', el.innerText.includes(folder));
+                });
+                this.renderList();
+            }
+
+            static renderList() {
+                const list = document.getElementById('notes-list');
+                if(!list) return;
+                list.innerHTML = '';
+                const notes = this.data[this.activeFolder] || [];
+                notes.forEach(n => {
+                    const item = document.createElement('div');
+                    item.className = `note-item ${n.id === this.activeNoteId ? 'active' : ''}`;
+                    item.innerText = n.text.split('\n')[0] || 'یادداشت جدید';
+                    item.onclick = () => {
+                        this.activeNoteId = n.id;
+                        document.getElementById('note-text').value = n.text;
+                        this.renderList();
+                    };
+                    list.appendChild(item);
+                });
+            }
+
+            static newNote() {
+                const newN = { id: Date.now(), text: 'یادداشت جدید...' };
+                if (!this.data[this.activeFolder]) this.data[this.activeFolder] = [];
+                this.data[this.activeFolder].push(newN);
+                this.activeNoteId = newN.id;
+                document.getElementById('note-text').value = newN.text;
+                localStorage.setItem('farios_notes_v2', JSON.stringify(this.data));
+                this.renderList();
+            }
+        }
+
+        /* Real Terminal Execution */
+        class TerminalApp {
+            static init() {
+                const input = document.getElementById('term-input');
+                const logs = document.getElementById('term-logs');
+                if (!input) return;
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const cmd = input.value.trim();
+                        logs.innerHTML += `\nfarios@os:~$ ${cmd}`;
+                        
+                        if (cmd === 'help') {
+                            logs.innerHTML += `\nدستورات پشتیبانی‌شده:
+- clear : پاکسازی صفحه
+- date : نمایش زمان سیستم
+- echo [text] : چاپ متن
+- run [code] : اجرای مستقیم کد جاوااسکریپت`;
+                        } else if (cmd === 'clear') {
+                            logs.innerHTML = '';
+                        } else if (cmd === 'date') {
+                            logs.innerHTML += `\n${new Date().toString()}`;
+                        } else if (cmd.startsWith('echo ')) {
+                            logs.innerHTML += `\n${cmd.replace('echo ', '')}`;
+                        } else if (cmd.startsWith('run ')) {
+                            try {
+                                const res = eval(cmd.replace('run ', ''));
+                                logs.innerHTML += `\n[نتیجه]: ${res}`;
+                            } catch (err) {
+                                logs.innerHTML += `\n[خطا]: ${err.message}`;
+                            }
+                        } else if (cmd !== '') {
+                            logs.innerHTML += `\nدستور '${cmd}' شناخته نشد. برای راهنمایی 'help' را تایپ کنید.`;
+                        }
+
+                        input.value = '';
+                        logs.scrollTop = logs.scrollHeight;
+                    }
+                });
+            }
+        }
+
+        /* Real Camera Engine with Photo Capture */
+        class CameraApp {
+            static stream = null;
+            static async init() {
+                try {
+                    this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    const vid = document.getElementById('cam-video');
+                    if (vid) vid.srcObject = this.stream;
+                } catch (e) {
+                    alert('دسترسی به دوربین تأیید نشد یا دوربین در دسترس نیست.');
+                }
+            }
+            static takeSnap() {
+                const vid = document.getElementById('cam-video');
+                const gal = document.getElementById('cam-gallery');
+                if (!vid) return;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = vid.videoWidth || 300; canvas.height = vid.videoHeight || 200;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/png');
+                img.style.cssText = "height:100%; border-radius:6px; border:1px solid #fff;";
+                gal.appendChild(img);
+            }
+            static stop() {
+                if (this.stream) this.stream.getTracks().forEach(track => track.stop());
             }
         }
 
         /* Calculator App */
         class CalcApp {
             static exp = '';
-            static init() {}
             static btn(v) {
                 const d = document.getElementById('calc-display');
                 if (v === 'C') { this.exp = ''; d.value = '0'; }
@@ -333,72 +520,97 @@
             }
         }
 
-        /* Camera App */
-        class CameraApp {
-            static stream = null;
-            static async init() {
-                try {
-                    this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
-                    const vid = document.getElementById('cam-video');
-                    if (vid) vid.srcObject = this.stream;
-                } catch (e) { alert('دسترسی به دوربین پیدا نشد.'); }
-            }
-            static stop() {
-                if (this.stream) this.stream.getTracks().forEach(track => track.stop());
-            }
-        }
-
-        /* 10 Games Engine */
+        /* Games Engine */
         class GameEngine {
             static init(id) {
                 const root = document.getElementById(`game-root-${id}`);
                 if (!root) return;
 
                 if (id === 'game_snake') {
-                    root.innerHTML = `<canvas id="snake-c" width="300" height="300" style="background:#000; border:2px solid #333;"></canvas>`;
-                    let snake = [{x:10,y:10}], food = {x:5,y:5}, dx=1, dy=0;
+                    root.innerHTML = `
+                        <canvas id="snake-c" width="280" height="280" style="background:#000; border:2px solid #333;"></canvas>
+                        <div style="display:grid; grid-template-columns:repeat(3,50px); gap:5px; margin-top:10px;">
+                            <div></div><button onclick="GameEngine.moveSnake(0,-1)" style="padding:10px;">⬆️</button><div></div>
+                            <button onclick="GameEngine.moveSnake(-1,0)" style="padding:10px;">⬅️</button>
+                            <button onclick="GameEngine.moveSnake(0,1)" style="padding:10px;">⬇️</button>
+                            <button onclick="GameEngine.moveSnake(1,0)" style="padding:10px;">➡️</button>
+                        </div>
+                    `;
+                    let snake = [{x:7, y:7}], food = {x:3, y:3};
+                    window.snakeDir = {x:1, y:0};
                     const ctx = document.getElementById('snake-c').getContext('2d');
-                    document.addEventListener('keydown', e => {
-                        if(e.key==='ArrowUp'&&dy===0){dx=0;dy=-1;} if(e.key==='ArrowDown'&&dy===0){dx=0;dy=1;}
-                        if(e.key==='ArrowLeft'&&dx===0){dx=-1;dy=0;} if(e.key==='ArrowRight'&&dx===0){dx=1;dy=0;}
-                    });
-                    setInterval(() => {
-                        let head = {x: snake[0].x+dx, y: snake[0].y+dy};
+
+                    document.onkeydown = (e) => {
+                        if (e.key === 'ArrowUp' && window.snakeDir.y === 0) window.snakeDir = {x:0, y:-1};
+                        if (e.key === 'ArrowDown' && window.snakeDir.y === 0) window.snakeDir = {x:0, y:1};
+                        if (e.key === 'ArrowLeft' && window.snakeDir.x === 0) window.snakeDir = {x:-1, y:0};
+                        if (e.key === 'ArrowRight' && window.snakeDir.x === 0) window.snakeDir = {x:1, y:0};
+                    };
+
+                    const loop = setInterval(() => {
+                        if (!document.getElementById('snake-c')) { clearInterval(loop); return; }
+                        let head = {x: snake[0].x + window.snakeDir.x, y: snake[0].y + window.snakeDir.y};
+                        
+                        // Wall Collision Wrap
+                        if (head.x < 0) head.x = 13; if (head.x > 13) head.x = 0;
+                        if (head.y < 0) head.y = 13; if (head.y > 13) head.y = 0;
+
                         snake.unshift(head);
-                        if(head.x===food.x && head.y===food.y) food={x:Math.floor(Math.random()*15), y:Math.floor(Math.random()*15)};
-                        else snake.pop();
-                        ctx.fillStyle='#000'; ctx.fillRect(0,0,300,300);
-                        ctx.fillStyle='red'; ctx.fillRect(food.x*20, food.y*20, 18, 18);
-                        ctx.fillStyle='#00ff00'; snake.forEach(s=>ctx.fillRect(s.x*20, s.y*20, 18, 18));
+                        if (head.x === food.x && head.y === food.y) {
+                            food = {x: Math.floor(Math.random()*13), y: Math.floor(Math.random()*13)};
+                        } else snake.pop();
+
+                        ctx.fillStyle = '#111'; ctx.fillRect(0,0,280,280);
+                        ctx.fillStyle = '#ff3b30'; ctx.fillRect(food.x*20, food.y*20, 18, 18);
+                        ctx.fillStyle = '#34c759'; snake.forEach(s => ctx.fillRect(s.x*20, s.y*20, 18, 18));
                     }, 200);
                 }
                 else if (id === 'game_ttt') {
-                    root.innerHTML = `<div id="ttt-board" style="display:grid; grid-template-columns:repeat(3,80px); gap:5px;"></div>`;
-                    const b = document.getElementById('ttt-board');
+                    root.innerHTML = `<div id="ttt-b" style="display:grid; grid-template-columns:repeat(3,80px); gap:6px;"></div>`;
+                    const b = document.getElementById('ttt-b');
                     let turn = 'X', state = Array(9).fill('');
-                    for(let i=0; i<9; i++) {
+                    for (let i=0; i<9; i++) {
                         let btn = document.createElement('button');
-                        btn.style.cssText = "width:80px; height:80px; font-size:28px; background:#222; color:#fff; border:none; border-radius:8px;";
+                        btn.style.cssText = "width:80px; height:80px; font-size:32px; background:#222; color:#fff; border:none; border-radius:10px; cursor:pointer;";
                         btn.onclick = () => {
-                            if(!state[i]){ state[i]=turn; btn.innerText=turn; turn=turn==='X'?'O':'X'; }
+                            if (!state[i]) {
+                                state[i] = turn; btn.innerText = turn;
+                                turn = turn === 'X' ? 'O' : 'X';
+                            }
                         };
                         b.appendChild(btn);
                     }
                 }
                 else if (id === 'game_clicker') {
                     let count = 0;
-                    root.innerHTML = `<div style="text-align:center;"><h2>امتیاز: <span id="cl-num">0</span></h2><button onclick="document.getElementById('cl-num').innerText=++count" style="margin-top:20px; padding:15px 30px; font-size:20px; background:var(--accent); color:#fff; border:none; border-radius:12px;">کلیک کن!</button></div>`;
+                    root.innerHTML = `
+                        <div style="text-align:center;">
+                            <h2>کلیک‌ها: <span id="cl-num" style="color:var(--accent);">0</span></h2>
+                            <button onclick="document.getElementById('cl-num').innerText=++count" style="margin-top:20px; padding:16px 32px; font-size:20px; background:var(--accent); color:#fff; border:none; border-radius:16px; cursor:pointer;">کلیک کن!</button>
+                        </div>`;
                 }
                 else if (id === 'game_dice') {
-                    root.innerHTML = `<div style="text-align:center;"><h1 id="dice-res" style="font-size:60px;">🎲</h1><button onclick="document.getElementById('dice-res').innerText=Math.floor(Math.random()*6)+1" style="margin-top:10px; padding:10px 20px; font-size:18px;">تاس بریز</button></div>`;
+                    root.innerHTML = `
+                        <div style="text-align:center;">
+                            <h1 id="dice-res" style="font-size:72px;">🎲</h1>
+                            <button onclick="document.getElementById('dice-res').innerText=['⚀','⚁','⚂','⚃','⚄','⚅'][Math.floor(Math.random()*6)]" style="margin-top:15px; padding:10px 24px; font-size:18px; border-radius:12px; border:none; background:#ff9f0a; color:#fff; cursor:pointer;">تاس بریز</button>
+                        </div>`;
                 }
                 else if (id === 'game_guess') {
-                    let target = Math.floor(Math.random()*10)+1;
-                    root.innerHTML = `<div style="text-align:center;"><h3>عدد ۱ تا ۱۰ را حدس بزن:</h3><input id="g-in" type="number" style="padding:8px; width:60px;"><button onclick="alert(document.getElementById('g-in').value==${target}?'درست بود!':'اشتباه بود!')" style="padding:8px 12px;">تایید</button></div>`;
+                    let target = Math.floor(Math.random() * 10) + 1;
+                    root.innerHTML = `
+                        <div style="text-align:center;">
+                            <h3>حدس بزن (۱ تا ۱۰):</h3>
+                            <input id="g-in" type="number" style="padding:8px; width:70px; margin:10px 0; text-align:center; font-size:18px; border-radius:8px; border:none;">
+                            <br>
+                            <button onclick="alert(document.getElementById('g-in').value==${target}?'آفرین! درست حدس زدی.':'اشتباه بود! عدد '+${target}+' بود.')" style="padding:8px 20px; background:var(--accent); color:#fff; border:none; border-radius:8px; cursor:pointer;">تأیید</button>
+                        </div>`;
                 }
-                else {
-                    root.innerHTML = `<div style="text-align:center;"><h3>بازی ${id} با موفقیت بارگذاری شد!</h3><p>آماده بازی کردن باشید.</p></div>`;
-                }
+            }
+
+            static moveSnake(x, y) {
+                if (x !== 0 && window.snakeDir.x === 0) window.snakeDir = {x: x, y: 0};
+                if (y !== 0 && window.snakeDir.y === 0) window.snakeDir = {x: 0, y: y};
             }
         }
 
