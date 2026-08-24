@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>FariOS - سیستم‌عامل وب پیشرفته</title>
+    
+    <!-- PWA & Mobile Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FariOS">
+    <meta name="theme-color" content="#090d16">
+    <link rel="apple-touch-icon" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/microchip.svg">
+
+    <!-- Web App Manifest (Dynamic Base64 Data URI) -->
+    <link rel="manifest" id="manifest-placeholder">
+
+    <!-- Font Awesome & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --bg-base: #090d16;
+            --surface: rgba(18, 24, 38, 0.75);
+            --surface-border: rgba(255, 255, 255, 0.12);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --glass-blur: 20px;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-glow: 0 0 25px var(--accent-glow);
+            --transition-speed: 0.25s;
+            --dock-height: 70px;
+            --topbar-height: 40px;
+            --safe-area-top: env(safe-area-inset-top, 0px);
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        #desktop {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .wallpaper-aurora {
+            background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.35) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.2) 0%, transparent 60%),
+                        linear-gradient(135deg, #070913 0%, #0f172a 100%);
+        }
+
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--surface-border);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        /* Top Bar & Status Bar */
+        #top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: calc(var(--topbar-height) + var(--safe-area-top));
+            padding-top: var(--safe-area-top);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 16px;
+            padding-right: 16px;
+            z-index: 9999;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .top-bar-section { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .brand-logo i { color: var(--accent); }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition-speed);
+        }
+        .top-bar-item:hover { background: var(--surface-hover); }
+
+        /* Start Menu */
+        #start-menu {
+            position: absolute;
+            top: calc(var(--topbar-height) + var(--safe-area-top) + 8px);
+            right: 16px;
+            width: 320px;
+            border-radius: var(--radius-md);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+        }
+        #start-menu.active { display: flex; }
+
+        .start-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--surface-border);
+        }
+        .start-search input {
+            background: none;
+            border: none;
+            outline: none;
+            color: #fff;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .start-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .start-app-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            text-align: center;
+            padding: 8px 4px;
+            border-radius: var(--radius-sm);
+        }
+        .start-app-card:hover { background: var(--surface-hover); }
+        .start-app-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Dock System */
+        #dock-container {
+            position: absolute;
+            bottom: calc(12px + var(--safe-area-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            max-width: 95vw;
+        }
+
+        #dock {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 24px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        #dock::-webkit-scrollbar { display: none; }
+
+        .dock-item {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            border-radius: var(--radius-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            transition: transform var(--transition-speed), background var(--transition-speed);
+        }
+
+        .dock-item:hover { transform: translateY(-4px) scale(1.1); background: rgba(255, 255, 255, 0.15); }
+        .dock-item:active { transform: scale(0.9); }
+        .dock-item.running::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 6px var(--accent);
+        }
+
+        /* Windows Architecture */
+        .app-window {
+            position: absolute;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 300px;
+            min-height: 220px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .window-header {
+            height: 40px;
+            padding: 0 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid var(--surface-border);
+            cursor: move;
+        }
+
+        .window-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+        .window-controls { display: flex; align-items: center; gap: 8px; direction: ltr; }
+        .win-btn { width: 12px; height: 12px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 8px; color: transparent; }
+        .win-btn:hover { color: rgba(0, 0, 0, 0.6); }
+        .win-close { background: #ef4444; }
+        .win-minimize { background: #f59e0b; }
+        .win-maximize { background: #10b981; }
+
+        .window-body { flex: 1; overflow: auto; display: flex; flex-direction: column; background: rgba(10, 14, 23, 0.6); color: var(--text-main); }
+
+        /* PWA Install Banner */
+        #install-banner {
+            position: fixed;
+            top: calc(var(--topbar-height) + var(--safe-area-top) + 15px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-install {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* App UI Components */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 16px;
+            height: 100%;
+        }
+        .calc-display {
+            grid-column: span 4;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            text-align: left;
+            direction: ltr;
+            margin-bottom: 8px;
+        }
+        .calc-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .calc-btn:hover { background: var(--surface-hover); }
+        .calc-btn.op { background: var(--accent); }
+
+        .terminal-body {
+            background: #05070d;
+            padding: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .terminal-logs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .terminal-input-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+        .terminal-input-line input {
+            flex: 1; background: none; border: none; outline: none; color: #10b981; font-family: inherit;
+        }
+
+        /* Mobile Adaptations */
+        @media (max-width: 768px) {
+            .app-window {
+                width: 96vw !important;
+                height: calc(80vh - var(--safe-area-bottom)) !important;
+                left: 2vw !important;
+                top: calc(var(--topbar-height) + var(--safe-area-top) + 10px) !important;
+                border-radius: var(--radius-md);
+            }
+            .dock-item { width: 40px; height: 40px; min-width: 40px; font-size: 16px; }
+            #start-menu { width: 92vw !important; right: 4vw !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="desktop" class="wallpaper-aurora">
+        <!-- Top Bar -->
+        <div id="top-bar" class="glass-panel">
+            <div class="top-bar-section">
+                <div class="brand-logo" id="start-btn">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>FariOS</span>
+                </div>
+                <div class="top-bar-item" id="active-app-name"><i class="fa-solid fa-desktop"></i> دسکتاپ</div>
+            </div>
+            <div class="top-bar-section">
+                <div class="top-bar-item" id="install-btn" style="display:none; color:var(--accent);"><i class="fa-solid fa-download"></i> نصب برنامه‌</div>
+                <div class="top-bar-item" id="clock-display">00:00</div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="glass-panel">
+            <div class="start-search">
+                <i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted)"></i>
+                <input type="text" placeholder="جستجو در برنامه‌ها و فایل‌ها...">
+            </div>
+            <div class="start-apps-grid">
+                <div class="start-app-card" onclick="System.openApp('files')">
+                    <div class="start-app-icon" style="color:#3b82f6;"><i class="fa-solid fa-folder"></i></div>
+                    <span>فایل‌ها</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('browser')">
+                    <div class="start-app-icon" style="color:#10b981;"><i class="fa-solid fa-globe"></i></div>
+                    <span>مرورگر</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('ai')">
+                    <div class="start-app-icon" style="color:#8b5cf6;"><i class="fa-solid fa-robot"></i></div>
+                    <span>هوش مصنوعی</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('notes')">
+                    <div class="start-app-icon" style="color:#f59e0b;"><i class="fa-solid fa-note-sticky"></i></div>
+                    <span>یادداشت</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('calculator')">
+                    <div class="start-app-icon" style="color:#ec4899;"><i class="fa-solid fa-calculator"></i></div>
+                    <span>ماشین‌حساب</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('terminal')">
+                    <div class="start-app-icon" style="color:#6366f1;"><i class="fa-solid fa-terminal"></i></div>
+                    <span>ترمینال</span>
+                </div>
+                <div class="start-app-card" onclick="System.openApp('settings')">
+                    <div class="start-app-icon" style="color:#64748b;"><i class="fa-solid fa-gear"></i></div>
+                    <span>تنظیمات</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PWA Install Banner -->
+        <div id="install-banner" class="glass-panel">
+            <i class="fa-solid fa-mobile-screen-button" style="color:var(--accent); font-size:20px;"></i>
+            <span>نصب سیستم‌عامل FariOS روی دستگاه</span>
+            <button class="btn-install" id="do-install-btn">نصب سریع</button>
+        </div>
+
+        <!-- Windows Layer -->
+        <div id="windows-container"></div>
+
+        <!-- Dock Layer -->
+        <div id="dock-container">
+            <div id="dock" class="glass-panel">
+                <div class="dock-item" data-app="files" onclick="System.openApp('files')"><i class="fa-solid fa-folder-closed"></i></div>
+                <div class="dock-item" data-app="browser" onclick="System.openApp('browser')"><i class="fa-solid fa-globe"></i></div>
+                <div class="dock-item" data-app="ai" onclick="System.openApp('ai')"><i class="fa-solid fa-robot"></i></div>
+                <div class="dock-item" data-app="notes" onclick="System.openApp('notes')"><i class="fa-solid fa-note-sticky"></i></div>
+                <div class="dock-item" data-app="calculator" onclick="System.openApp('calculator')"><i class="fa-solid fa-calculator"></i></div>
+                <div class="dock-item" data-app="terminal" onclick="System.openApp('terminal')"><i class="fa-solid fa-terminal"></i></div>
+                <div class="dock-item" data-app="settings" onclick="System.openApp('settings')"><i class="fa-solid fa-gear"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* PWA Manifest Setup */
+        const manifestData = {
+            "name": "FariOS Operating System",
+            "short_name": "FariOS",
+            "start_url": "./",
+            "display": "standalone",
+            "background_color": "#090d16",
+            "theme_color": "#090d16",
+            "icons": [{
+                "src": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/svgs/solid/microchip.svg",
+                "sizes": "512x512",
+                "type": "image/svg+xml",
+                "purpose": "any maskable"
+            }]
+        };
+        const stringManifest = JSON.stringify(manifestData);
+        const blob = new Blob([stringManifest], {type: 'application/json'});
+        document.getElementById('manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
+
+        /* Service Worker Registration */
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                self.addEventListener('install', e => self.skipWaiting());
+                self.addEventListener('activate', e => self.clients.claim());
+                self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+            `;
+            const swBlob = new Blob([swCode], { type: 'text/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+
+        /* PWA Install Trigger */
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-btn').style.display = 'flex';
+            document.getElementById('install-banner').style.display = 'flex';
+        });
+
+        document.getElementById('do-install-btn')?.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                document.getElementById('install-banner').style.display = 'none';
+            }
+        });
+        document.getElementById('install-btn')?.addEventListener('click', () => {
+            document.getElementById('install-banner').style.display = 'flex';
+        });
+
+        /* Core System Logic */
+        class System {
+            static topZ = 100;
+
+            static toggleStartMenu() {
+                const menu = document.getElementById('start-menu');
+                menu.classList.toggle('active');
+            }
+
+            static openApp(id) {
+                document.getElementById('start-menu').classList.remove('active');
+                
+                let win = document.getElementById(`win-${id}`);
+                if (win) {
+                    if (win.style.display === 'none') win.style.display = 'flex';
+                    win.style.zIndex = ++System.topZ;
+                    this.updateDockState(id, true);
+                    return;
+                }
+
+                win = document.createElement('div');
+                win.id = `win-${id}`;
+                win.className = 'app-window glass-panel';
+                
+                const isMobile = window.innerWidth < 768;
+                win.style.width = isMobile ? '96vw' : '580px';
+                win.style.height = isMobile ? '75vh' : '400px';
+                win.style.top = isMobile ? '55px' : `${60 + (Math.random() * 40)}px`;
+                win.style.left = isMobile ? '2vw' : `${80 + (Math.random() * 80)}px`;
+                win.style.zIndex = ++System.topZ;
+
+                const appTitles = {
+                    files: 'مدیریت فایل‌ها',
+                    browser: 'مرورگر وب',
+                    ai: 'دستیار هوش مصنوعی',
+                    notes: 'دفترچه یادداشت',
+                    calculator: 'ماشین‌حساب',
+                    terminal: 'ترمینال',
+                    settings: 'تنظیمات سیستم'
+                };
+
+                win.innerHTML = `
+                    <div class="window-header">
+                        <div class="window-title"><i class="fa-solid fa-window-maximize"></i> ${appTitles[id] || id}</div>
+                        <div class="window-controls">
+                            <button class="win-btn win-minimize" onclick="System.minimizeApp('${id}')"><i class="fa-solid fa-minus"></i></button>
+                            <button class="win-btn win-maximize" onclick="System.maximizeApp('${id}')"><i class="fa-solid fa-expand"></i></button>
+                            <button class="win-btn win-close" onclick="System.closeApp('${id}')"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="window-body">${this.getAppTemplate(id)}</div>
+                `;
+
+                document.getElementById('windows-container').appendChild(win);
+                this.makeDraggable(win);
+                this.updateDockState(id, true);
+                
+                document.getElementById('active-app-name').innerHTML = `<i class="fa-solid fa-window-restore"></i> ${appTitles[id]}`;
+
+                if (id === 'terminal') this.initTerminal();
+            }
+
+            static closeApp(id) {
+                const win = document.getElementById(`win-${id}`);
+                if (win) win.remove();
+                this.updateDockState(id, false);
+                document.getElementById('active-app-name').innerHTML = `<i class="fa-solid fa-desktop"></i> دسکتاپ`;
+            }
+
+            static minimizeApp(id) {
+                const win = document.getElementById(`win-${id}`);
+                if (win) win.style.display = 'none';
+            }
+
+            static maximizeApp(id) {
+                const win = document.getElementById(`win-${id}`);
+                if (!win) return;
+                if (win.dataset.maximized === 'true') {
+                    win.style.width = win.dataset.oldW;
+                    win.style.height = win.dataset.oldH;
+                    win.style.top = win.dataset.oldT;
+                    win.style.left = win.dataset.oldL;
+                    win.dataset.maximized = 'false';
+                } else {
+                    win.dataset.oldW = win.style.width;
+                    win.dataset.oldH = win.style.height;
+                    win.dataset.oldT = win.style.top;
+                    win.dataset.oldL = win.style.left;
+                    win.style.width = '100vw';
+                    win.style.height = 'calc(100vh - var(--topbar-height) - var(--dock-height))';
+                    win.style.top = 'var(--topbar-height)';
+                    win.style.left = '0';
+                    win.dataset.maximized = 'true';
+                }
+            }
+
+            static updateDockState(id, isRunning) {
+                const dockItem = document.querySelector(`.dock-item[data-app="${id}"]`);
+                if (dockItem) {
+                    if (isRunning) dockItem.classList.add('running');
+                    else dockItem.classList.remove('running');
+                }
+            }
+
+            static makeDraggable(win) {
+                const header = win.querySelector('.window-header');
+                let isDrag = false, startX, startY, initL, initT;
+
+                const start = (e) => {
+                    if (win.dataset.maximized === 'true') return;
+                    const t = e.touches ? e.touches[0] : e;
+                    isDrag = true;
+                    startX = t.clientX; startY = t.clientY;
+                    initL = win.offsetLeft; initT = win.offsetTop;
+                    win.style.zIndex = ++System.topZ;
+                };
+
+                const move = (e) => {
+                    if (!isDrag) return;
+                    const t = e.touches ? e.touches[0] : e;
+                    win.style.left = `${initL + (t.clientX - startX)}px`;
+                    win.style.top = `${initT + (t.clientY - startY)}px`;
+                };
+
+                const stop = () => isDrag = false;
+
+                header.addEventListener('mousedown', start);
+                window.addEventListener('mousemove', move);
+                window.addEventListener('mouseup', stop);
+
+                header.addEventListener('touchstart', start, {passive: true});
+                window.addEventListener('touchmove', move, {passive: true});
+                window.addEventListener('touchend', stop);
+            }
+
+            static getAppTemplate(id) {
+                switch(id) {
+                    case 'calculator':
+                        return `
+                            <div class="calculator-grid">
+                                <div class="calc-display" id="calc-res">0</div>
+                                <button class="calc-btn" onclick="System.calcInput('C')">C</button>
+                                <button class="calc-btn" onclick="System.calcInput('()')">( )</button>
+                                <button class="calc-btn" onclick="System.calcInput('%')">%</button>
+                                <button class="calc-btn op" onclick="System.calcInput('/')">÷</button>
+                                <button class="calc-btn" onclick="System.calcInput('7')">7</button>
+                                <button class="calc-btn" onclick="System.calcInput('8')">8</button>
+                                <button class="calc-btn" onclick="System.calcInput('9')">9</button>
+                                <button class="calc-btn op" onclick="System.calcInput('*')">×</button>
+                                <button class="calc-btn" onclick="System.calcInput('4')">4</button>
+                                <button class="calc-btn" onclick="System.calcInput('5')">5</button>
+                                <button class="calc-btn" onclick="System.calcInput('6')">6</button>
+                                <button class="calc-btn op" onclick="System.calcInput('-')">-</button>
+                                <button class="calc-btn" onclick="System.calcInput('1')">1</button>
+                                <button class="calc-btn" onclick="System.calcInput('2')">2</button>
+                                <button class="calc-btn" onclick="System.calcInput('3')">3</button>
+                                <button class="calc-btn op" onclick="System.calcInput('+')">+</button>
+                                <button class="calc-btn" onclick="System.calcInput('0')">0</button>
+                                <button class="calc-btn" onclick="System.calcInput('.')">.</button>
+                                <button class="calc-btn op" style="grid-column: span 2;" onclick="System.calcInput('=')">=</button>
+                            </div>
+                        `;
+                    case 'notes':
+                        return `
+                            <div style="padding:12px; display:flex; flex-direction:column; height:100%;">
+                                <textarea style="flex:1; background:rgba(0,0,0,0.2); border:1px solid var(--surface-border); border-radius:var(--radius-sm); padding:12px; color:#fff; font-family:inherit; resize:none; outline:none;" placeholder="یادداشت خود را بنویسید..."></textarea>
+                            </div>
+                        `;
+                    case 'terminal':
+                        return `
+                            <div class="terminal-body">
+                                <div class="terminal-logs" id="term-logs">
+                                    <div>FariOS Kernel v2.5 [x86_64-pwa]</div>
+                                    <div>برای راهنمایی دستور 'help' را وارد کنید.</div>
+                                </div>
+                                <div class="terminal-input-line">
+                                    <span style="color:#8b5cf6;">farios@root:~$</span>
+                                    <input type="text" id="term-input" autofocus>
+                                </div>
+                            </div>
+                        `;
+                    case 'browser':
+                        return `
+                            <div style="display:flex; flex-direction:column; height:100%;">
+                                <div style="display:flex; gap:8px; padding:8px; background:rgba(0,0,0,0.3);">
+                                    <input type="text" value="https://google.com" style="flex:1; background:rgba(255,255,255,0.08); border:none; padding:6px 12px; border-radius:var(--radius-sm); color:#fff;">
+                                </div>
+                                <iframe src="https://bing.com" style="flex:1; border:none; width:100%;"></iframe>
+                            </div>
+                        `;
+                    default:
+                        return `<div style="padding:20px; text-align:center;">محیط برنامه ${id} آماده استفاده است.</div>`;
+                }
+            }
+
+            /* Calculator Engine */
+            static calcStr = "";
+            static calcInput(val) {
+                const res = document.getElementById('calc-res');
+                if (!res) return;
+                if (val === 'C') { this.calcStr = ""; res.innerText = "0"; }
+                else if (val === '=') {
+                    try { res.innerText = eval(this.calcStr); this.calcStr = res.innerText; }
+                    catch { res.innerText = "Error"; this.calcStr = ""; }
+                } else {
+                    this.calcStr += val;
+                    res.innerText = this.calcStr;
+                }
+            }
+
+            /* Terminal Engine */
+            static initTerminal() {
+                const input = document.getElementById('term-input');
+                const logs = document.getElementById('term-logs');
+                if (!input) return;
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const cmd = input.value.trim();
+                        logs.innerHTML += `<div><span style="color:#8b5cf6;">farios@root:~$</span> ${cmd}</div>`;
+                        
+                        if (cmd === 'help') {
+                            logs.innerHTML += `<div>دستورات در دسترس: help, clear, date, echo, ver</div>`;
+                        } else if (cmd === 'clear') {
+                            logs.innerHTML = '';
+                        } else if (cmd === 'date') {
+                            logs.innerHTML += `<div>${new Date().toLocaleString('fa-IR')}</div>`;
+                        } else if (cmd === 'ver') {
+                            logs.innerHTML += `<div>FariOS Web Edition 2026.1</div>`;
+                        } else if (cmd !== '') {
+                            logs.innerHTML += `<div style="color:#ef4444;">دستور یافت نشد: ${cmd}</div>`;
+                        }
+
+                        input.value = '';
+                        logs.scrollTop = logs.scrollHeight;
+                    }
+                });
+            }
+        }
+
+        /* Global UI Controls */
+        document.getElementById('start-btn').addEventListener('click', () => System.toggleStartMenu());
+
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock-display').innerText = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+        }, 1000);
+    </script>
+</body>
+</html>
